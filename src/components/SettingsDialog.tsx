@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, KeyRound, RefreshCw, X, XCircle } from 'lucide-react';
-import { api } from '../api';
+import { api, isStaticMode } from '../api';
+import { getBrowserGeminiKey, setBrowserGeminiKey } from '../staticEngine';
 import type { EnvStatus } from '../types';
 
 interface SettingsDialogProps {
@@ -13,6 +14,8 @@ interface SettingsDialogProps {
 export function SettingsDialog({ open, onClose, envStatus, onEnvUpdated }: SettingsDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const [testing, setTesting] = useState(false);
+  const [browserKey, setBrowserKey] = useState(() => getBrowserGeminiKey());
+  const staticHost = isStaticMode();
   const [results, setResults] = useState<{
     apify?: { ok: boolean; message: string };
     gemini?: { ok: boolean; message: string };
@@ -84,9 +87,54 @@ export function SettingsDialog({ open, onClose, envStatus, onEnvUpdated }: Setti
       </div>
 
       <div className="dialog-body stack" style={{ gap: 16 }}>
-        <p className="small muted" style={{ margin: 0 }}>
-          Keys live strictly in your local <code className="mono">.env</code> file (never sent to the browser or committed to git). Copy <code className="mono">.env.example</code> to <code className="mono">.env</code>, paste the keys below, and restart <code className="mono">npm run dev</code>.
-        </p>
+        {staticHost ? (
+          <div className="card-subtle stack" style={{ gap: 8, borderColor: 'color-mix(in srgb, var(--accent) 45%, var(--border))' }}>
+            <strong style={{ fontSize: 13 }}>GitHub Pages Mode (Browser-Only Storage)</strong>
+            <p className="small muted" style={{ margin: 0 }}>
+              You&apos;re using the \$0 hosted static app. Paste your free <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Gemini API key</a> below to enable live AI right inside this browser (stored only in your device&apos;s <code className="mono">localStorage</code> and sent directly to Google).
+            </p>
+            <div className="row" style={{ gap: 8 }}>
+              <input
+                type="password"
+                className="input mono"
+                style={{ flex: 1 }}
+                value={browserKey}
+                onChange={(e) => setBrowserKey(e.target.value)}
+                placeholder="AIza..."
+              />
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => {
+                  setBrowserGeminiKey(browserKey);
+                  onEnvUpdated({
+                    ...envStatus,
+                    gemini: { ...envStatus.gemini, configured: Boolean(browserKey.trim()) },
+                  });
+                }}
+              >
+                Save Key
+              </button>
+              {browserKey && (
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => {
+                    setBrowserKey('');
+                    setBrowserGeminiKey('');
+                    onEnvUpdated({ ...envStatus, gemini: { ...envStatus.gemini, configured: false } });
+                  }}
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+          </div>
+        ) : (
+          <p className="small muted" style={{ margin: 0 }}>
+            Keys live strictly in your local <code className="mono">.env</code> file (never sent to the browser or committed to git). Copy <code className="mono">.env.example</code> to <code className="mono">.env</code>, paste the keys below, and restart <code className="mono">npm run dev</code>.
+          </p>
+        )}
 
         {[
           {
