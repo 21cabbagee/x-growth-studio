@@ -1,0 +1,220 @@
+{
+  "sourceUrl": "https://techtwitter.io/",
+  "editionDate": "Tuesday, December 29, 2026",
+  "discourseForecast": "Overcast, with scattered device checks",
+  "fetchedAt": "2026-12-29T15:43:30.898Z",
+  "storyCount": 20,
+  "sections": [
+    "Front Page",
+    "The Timeline",
+    "Launches",
+    "Opinion",
+    "Incident Report",
+    "Page 404",
+    "Living",
+    "Obituaries"
+  ],
+  "stories": [
+    {
+      "id": "A1-lead",
+      "sectionCode": "A1",
+      "sectionName": "Front Page",
+      "headline": "Claude Desktop Had a Hidden Bird Inside. It Was Counting Keypresses",
+      "summary": "Lead front-page story from TechTwitter IO.",
+      "byline": "Front Page Lead",
+      "sourceUrl": "https://techtwitter.io/",
+      "isExternalSource": false
+    },
+    {
+      "id": "A1-2",
+      "sectionCode": "A1",
+      "sectionName": "Front Page",
+      "headline": "Sony Takes Down a 103-Minute AI Demon Slayer Movie",
+      "summary": "The creator said it took 1,519 clips from Kling, Antigravity, Claude and Suno. It drew about a million YouTube views and a great deal of anger from anime fans. The official movie takes longer, but it has the rights.",
+      "byline": "By Olivia Overfit, Culture Desk",
+      "sourceUrl": "https://www.forbes.com/sites/paultassi/2026/12/28/a-103-minute-ai-demon-slayer-movie-killed-by-sony-a-sign-of-things-to-come/",
+      "isExternalSource": true
+    },
+    {
+      "id": "A1-3",
+      "sectionCode": "A1",
+      "sectionName": "Front Page",
+      "headline": "Google Tells Gemini Not to Break Encryption",
+      "summary": "The rules also cover work that would “reduce the gap between computational complexity classes in ways that impact cryptography.” Mathematicians took this personally. Anthropic added a similar ban to its own policy on Dec. 8.",
+      "byline": "By Ben Benchmark",
+      "sourceUrl": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "isExternalSource": true
+    },
+    {
+      "id": "A2-1",
+      "sectionCode": "A2",
+      "sectionName": "The Timeline",
+      "headline": "Microsoft Remakes Bliss and Promises No AI Touched the Hill",
+      "summary": "“Not AI” is now the most important line on anything posted online. A cat account with 386,000 followers announced it posts “absolutely no ai images btw!” Twenty thousand people liked the cats more for it.",
+      "byline": "By Priya Prompt, Platform Affairs Desk",
+      "sourceUrl": "https://www.tomshardware.com/software/windows/microsoft-says-no-ai-went-into-its-lifeless-windows-xp-bliss-homage-if-its-not-your-thing-thats-perfectly-fine-says-vp-of-design-of-recreated-bliss-wallpaper",
+      "isExternalSource": true
+    },
+    {
+      "id": "C1-1",
+      "sectionCode": "C1",
+      "sectionName": "Launches",
+      "headline": "Unsloth Dynamic v3.5",
+      "summary": "Claims more of the full model's brains in less memory. Your graphics card thanks you and asks for a fan.",
+      "byline": "",
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4-35b-a3b",
+      "isExternalSource": true
+    },
+    {
+      "id": "C1-2",
+      "sectionCode": "C1",
+      "sectionName": "Launches",
+      "headline": "MSI S23 firmware (unofficial)",
+      "summary": "Adds anti-flicker modes MSI built and then hid. The monitor was holding out on you.",
+      "byline": "",
+      "sourceUrl": "https://www.notebookcheck.net/Unofficial-firmware-brings-anti-flicker-mode-and-brighter-highlights-to-MSI-OLED-gaming-monitor.1489469.0.html",
+      "isExternalSource": true
+    },
+    {
+      "id": "C1-3",
+      "sectionCode": "C1",
+      "sectionName": "Launches",
+      "headline": "Draw a Lie (on Roblox)",
+      "summary": "A party card game released on Roblox weeks before Steam, to beat the AI copycats there",
+      "byline": "",
+      "sourceUrl": "https://www.dexerto.com/gaming/indie-dev-fights-ai-clones-by-putting-game-on-roblox-before-steam-3439616/",
+      "isExternalSource": true
+    },
+    {
+      "id": "C1-4",
+      "sectionCode": "C1",
+      "sectionName": "Launches",
+      "headline": "Fallout 4 RT",
+      "summary": "Modders shipped ray tracing in a week. Bethesda shipped a creation kit update. Both count as content.",
+      "byline": "",
+      "sourceUrl": "https://wccftech.com/fallout-4-decompiled-dx12-dlss-ray-tracing-hdr10/",
+      "isExternalSource": true
+    },
+    {
+      "id": "C1-5",
+      "sectionCode": "C1",
+      "sectionName": "Launches",
+      "headline": "Perplexity: free DeepSeek V4.1 Flash and Amazon Ergo",
+      "summary": "Paying subscribers can code with two models without token charges, in the apps and CLI, through Jan. 31",
+      "byline": "",
+      "sourceUrl": "https://x.com/perplexity_ai/status/2137306673471742213",
+      "isExternalSource": true
+    },
+    {
+      "id": "E1-1",
+      "sectionCode": "E1",
+      "sectionName": "Opinion",
+      "headline": "We Did Not Read Your Chats",
+      "summary": "The Editorial Board",
+      "byline": "",
+      "sourceUrl": "https://techtwitter.io/",
+      "isExternalSource": false
+    },
+    {
+      "id": "F1-1",
+      "sectionCode": "F1",
+      "sectionName": "Incident Report",
+      "headline": "Database Overloaded for an Hour and 44 Minutes",
+      "summary": "T3 Code's relay went down when its database maxed out. Service returned at 22:49 UTC. A new status page went up hours later.",
+      "byline": "",
+      "sourceUrl": "https://techtwitter.io/",
+      "isExternalSource": false
+    },
+    {
+      "id": "F1-2",
+      "sectionCode": "F1",
+      "sectionName": "Incident Report",
+      "headline": "Hijacked TV Torrents Spread Malware",
+      "summary": "Hackers swapped EZTV downloads for malicious files. A trusted Pirate Bay uploader's script mirrored 98 of them. The Pirate Bay itself was not hacked.",
+      "byline": "",
+      "sourceUrl": "https://techtwitter.io/",
+      "isExternalSource": false
+    },
+    {
+      "id": "F1-3",
+      "sectionCode": "F1",
+      "sectionName": "Incident Report",
+      "headline": "Music Leak Forum Leaks Its Own Users",
+      "summary": "The forum's database was copied overnight, about 327,000 emails among it. The owner then closed the site for good.",
+      "byline": "",
+      "sourceUrl": "https://techtwitter.io/",
+      "isExternalSource": false
+    },
+    {
+      "id": "F1-4",
+      "sectionCode": "F1",
+      "sectionName": "Incident Report",
+      "headline": "Vendor System Breached",
+      "summary": "Attackers reached a supplier-run system and took some data before it was shut down. Activity was first spotted Dec. 24.",
+      "byline": "",
+      "sourceUrl": "https://techtwitter.io/",
+      "isExternalSource": false
+    },
+    {
+      "id": "F1-5",
+      "sectionCode": "F1",
+      "sectionName": "Incident Report",
+      "headline": "Brief Outage in Ten Countries",
+      "summary": "Users in Nigeria, the U.S. and eight more countries reported trouble. X said nothing, which is also what the app showed.",
+      "byline": "",
+      "sourceUrl": "https://techtwitter.io/",
+      "isExternalSource": false
+    },
+    {
+      "id": "F1-6",
+      "sectionCode": "F1",
+      "sectionName": "Incident Report",
+      "headline": "Device-Check Module Removed",
+      "summary": "Version 20.3155.2 ships without the Umber Finch file. Anthropic had turned the check off from its servers the day before.",
+      "byline": "",
+      "sourceUrl": "https://techtwitter.io/",
+      "isExternalSource": false
+    },
+    {
+      "id": "G1-1",
+      "sectionCode": "G1",
+      "sectionName": "Page 404",
+      "headline": "Theo Announces a Million Users. Windows Still Calls Them Unknown",
+      "summary": "I guess now is a better time than ever to announce that we’ve broken one million users! Hey Microsoft, we sign our app on Azure and do everything you recommend. Can you fix these damn warnings?",
+      "byline": "By Tara Tokens, Page 404 Columnist",
+      "sourceUrl": "https://x.com/theo/status/2137579480575099305",
+      "isExternalSource": true
+    },
+    {
+      "id": "H1-1",
+      "sectionCode": "H1",
+      "sectionName": "Living",
+      "headline": "DHH Gets Four More Snapdragon Laptops, Installs Omarchy",
+      "summary": "DHH received four more Snapdragon laptops on Sunday. None of them will keep their Windows. “Not even the Microsoft version is safe from Omarchification,” DHH posted, Omarchy being DHH's own Linux setup.",
+      "byline": "By Sam Ship-It, Desk Setup Correspondent",
+      "sourceUrl": "https://x.com/dhh/status/2137210521795662170",
+      "isExternalSource": true
+    },
+    {
+      "id": "I1-1",
+      "sectionCode": "I1",
+      "sectionName": "Obituaries",
+      "headline": "Hidden Claude Desktop Module, Two Weeks Old, Removed After Being Seen",
+      "summary": "It lived quietly in a 256 KB file and spoke only when Anthropic's servers gave it the key. It knew your BIOS, your TPM and how often you touched your keyboard. It never read your chats, friends say. It just watched you type.",
+      "byline": "",
+      "sourceUrl": "https://techtwitter.io/",
+      "isExternalSource": false
+    },
+    {
+      "id": "I1-2",
+      "sectionCode": "I1",
+      "sectionName": "Obituaries",
+      "headline": "Forum for Unreleased Music Closes After Its Own Data Leaks",
+      "summary": "Leaked.cx, a forum where fans traded unreleased songs, closed for good on Sunday. Someone copied its whole database overnight. The site that ran on leaks was undone by one.",
+      "byline": "",
+      "sourceUrl": "https://techtwitter.io/",
+      "isExternalSource": false
+    }
+  ],
+  "cached": false
+}

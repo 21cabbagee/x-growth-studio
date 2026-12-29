@@ -5,6 +5,7 @@ import {
   KeyRound,
   MessageSquare,
   Moon,
+  Newspaper,
   Play,
   Sun,
   TrendingUp,
@@ -14,6 +15,7 @@ import {
 import { api } from './api';
 import type { BootstrapData, CommentGap, FeedItem, HookOption, TabId } from './types';
 import { FeedTab } from './components/FeedTab';
+import { TechTwitterTab } from './components/TechTwitterTab';
 import { HybridStudioTab } from './components/HybridStudioTab';
 import { CreatorsTab } from './components/CreatorsTab';
 import { PipelineTab } from './components/PipelineTab';
@@ -81,6 +83,7 @@ export default function App() {
 
   const tabs: { id: TabId; label: string; icon: React.ReactNode; count?: number }[] = [
     { id: 'feed', label: 'Viral Feed', icon: <Flame size={14} />, count: data.feed.length },
+    { id: 'radar', label: 'TechTwitter IO', icon: <Newspaper size={14} /> },
     { id: 'studio', label: 'Hybrid Studio', icon: <Wand2 size={14} /> },
     { id: 'creators', label: 'Creators', icon: <Users size={14} />, count: data.creators.length },
     { id: 'pipeline', label: 'Pipeline & Configs', icon: <Play size={14} /> },
@@ -215,6 +218,29 @@ export default function App() {
               await api.deleteFeedItem(id);
               setData((d) => (d ? { ...d, feed: d.feed.filter((f) => f.id !== id) } : d));
               notify('Removed from feed');
+            }}
+          />
+        )}
+
+        {tab === 'radar' && (
+          <TechTwitterTab
+            notify={notify}
+            onRemixStory={(story) => {
+              setPrefillSource(
+                `Breaking on TechTwitter IO (${story.sectionCode} ${story.sectionName}):\n"${story.headline}"\n\n${story.summary}\n\nSource: ${story.sourceUrl}\n\nAngle for @21ccabbage: react as a Bengaluru AI-native builder — sharp, practical, zero fluff.`
+              );
+              setTab('studio');
+              notify('Loaded story into Hybrid Studio — click Generate 10 Opening Hooks!');
+            }}
+            onSaveAsGap={async (story) => {
+              const { item } = await api.addCommentGap({
+                sourceCreator: 'techtwitter.io',
+                topic: story.headline.slice(0, 60),
+                unansweredQuestion: `What does "${story.headline}" actually mean for builders shipping daily?`,
+                opportunityAngle: story.summary.slice(0, 140) || 'Write a sharp builder counter-take.',
+              });
+              setData((d) => (d ? { ...d, commentGaps: [item, ...d.commentGaps] } : d));
+              notify('Saved story to Comment-Gap Bank!');
             }}
           />
         )}

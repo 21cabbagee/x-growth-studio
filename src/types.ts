@@ -226,4 +226,27 @@ export interface BootstrapData {
   envStatus: EnvStatus;
 }
 
-export type TabId = 'feed' | 'studio' | 'creators' | 'pipeline' | 'context' | 'growth';
+export interface TechTwitterStory {
+  id: string;
+  sectionCode: string;
+  sectionName: string;
+  headline: string;
+  summary: string;
+  byline?: string;
+  sourceUrl: string;
+  isExternalSource: boolean;
+}
+
+export interface TechTwitterEdition {
+  sourceUrl: string;
+  editionDate: string;
+  discourseForecast: string;
+  fetchedAt: string;
+  storyCount: number;
+  sections: string[];
+  stories: TechTwitterStory[];
+  cached?: boolean;
+  warning?: string;
+}
+
+export type TabId = 'feed' | 'radar' | 'studio' | 'creators' | 'pipeline' | 'context' | 'growth';

@@ -10,6 +10,7 @@ import type {
   OwnPost,
   PipelineRun,
   StudioConfig,
+  TechTwitterEdition,
   VisualCardData,
 } from './types';
 import { staticApi } from './staticEngine';
@@ -263,6 +264,11 @@ export const api = {
           method: 'POST',
           body: JSON.stringify({ url }),
         }),
+
+  getTechTwitter: async (refresh = false) =>
+    (await detectMode())
+      ? staticApi.getTechTwitter()
+      : request<TechTwitterEdition>(`/api/techtwitter${refresh ? '?refresh=1' : ''}`),
 
   sendCommand: async (message: string) =>
     (await detectMode())

@@ -15,6 +15,7 @@ import type {
   OwnPost,
   PipelineRun,
   StudioConfig,
+  TechTwitterEdition,
   VisualCardData,
 } from './types';
 
@@ -902,6 +903,13 @@ export const staticApi = {
 
   async importBrandUrl(url: string) {
     return { url, title: 'Imported URL (browser mode)', description: 'Paste your bio/highlights directly when running on GitHub Pages.', preview: url };
+  },
+
+  async getTechTwitter(): Promise<TechTwitterEdition> {
+    const base = import.meta.env.BASE_URL || '/';
+    const res = await fetch(`${base}techtwitter-latest.json?t=${Date.now()}`);
+    if (!res.ok) throw new Error('Could not load daily TechTwitter IO snapshot.');
+    return (await res.json()) as TechTwitterEdition;
   },
 
   async sendCommand(message: string) {

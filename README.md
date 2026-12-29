@@ -5,9 +5,10 @@
 
 An end-to-end **\$0-ready** X/Twitter growth system combining:
 1. **Viral Remix Feed** — Side-by-side competitor viral posts (hook formula, structure, comment gaps) vs your `@21ccabbage` remixed posts with light/dark 1200×675 PNG cards.
-2. **Hybrid Method Post Studio** — Paste any raw thought, voice note, Reddit thread, or YouTube transcript → generate **10 curiosity-loop hooks** → iterate in plain English → expand into `<= 280` char tweets/threads + dark-mode-popping PNG card.
-3. **Context Vault (`./context/`)** — Editable Markdown & JSON context pack (`brand-dna.md`, `viral-examples.md`, `writing-principles.md`, `copy-principles.json`, `lead-magnet-principles.md`) synced live with the UI.
-4. **Queue & Growth Engine** — Draft queue, lead-magnet Auto-DM checklist, own-post performance analyzer, comment-gap finder, reply-target tracker, and daily cadence milestones.
+2. **Daily TechTwitter IO Radar** — Pulls today's real front-page stories from [techtwitter.io](https://techtwitter.io/) (Front Page, Timeline, Launches, Opinion, Incident Report) at \$0 — live server-side locally, auto-refreshed daily via GitHub Actions on GitHub Pages! One click sends any story straight into Hybrid Studio.
+3. **Hybrid Method Post Studio** — Paste any raw thought, voice note, Reddit thread, or YouTube transcript → generate **10 curiosity-loop hooks** → iterate in plain English → expand into `<= 280` char tweets/threads + dark-mode-popping PNG card.
+4. **Context Vault (`./context/`)** — Editable Markdown & JSON context pack (`brand-dna.md`, `viral-examples.md`, `writing-principles.md`, `copy-principles.json`, `lead-magnet-principles.md`) synced live with the UI.
+5. **Queue & Growth Engine** — Draft queue, lead-magnet Auto-DM checklist, own-post performance analyzer, comment-gap finder, reply-target tracker, and daily cadence milestones.
 
 ---
 

@@ -34,6 +34,7 @@ import {
   remixPostLocal,
   analyzeOwnPerformanceLocal,
 } from './services/localEngine.js';
+import { fetchTechTwitterEdition } from './services/techtwitter.js';
 
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
@@ -659,6 +660,23 @@ app.post('/api/brand/import-url', async (req, res) => {
     res.json({ url: rawUrl, title, description: desc, preview: textPreview });
   } catch (err) {
     res.status(502).json({ error: `Could not fetch URL: ${err.message}` });
+  }
+});
+
+// 12b. Live TechTwitter IO daily radar (free signal source!)
+app.get('/api/techtwitter', async (req, res) => {
+  try {
+    const force = req.query.refresh === '1';
+    const edition = await fetchTechTwitterEdition({ force });
+    res.json(edition);
+  } catch (err) {
+    // Fall back to static snapshot if live fetch fails
+    const snapPath = path.join(ROOT_DIR, 'public', 'techtwitter-latest.json');
+    if (fs.existsSync(snapPath)) {
+      const snap = JSON.parse(fs.readFileSync(snapPath, 'utf8'));
+      return res.json({ ...snap, warning: `Live fetch failed (${err.message}); showing cached snapshot.` });
+    }
+    res.status(502).json({ error: err.message });
   }
 });
 
