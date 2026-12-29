@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+.env.local
+data/studio-db.json
+data/*.tmp
+.DS_Store

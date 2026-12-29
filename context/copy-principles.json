@@ -1,0 +1,78 @@
+{
+  "version": "1.0.0",
+  "owner": "@21ccabbage",
+  "updatedAt": "2026-12-29",
+  "hookTechniques": [
+    {
+      "name": "Contrarian Re-Frame",
+      "pattern": "[Topic] is about [real lever] first and [obvious tactic] second.",
+      "bestFor": ["quotes", "bookmarks", "debate"]
+    },
+    {
+      "name": "Curiosity Loop + Artifact",
+      "pattern": "This [tiny artifact] turns [boring input] into [sharp output]. Save it:",
+      "bestFor": ["dwell time", "bookmarks", "image zoom"]
+    },
+    {
+      "name": "Cost/Time Compression",
+      "pattern": "I replaced [expensive/slow thing] with [specific stack] in [timeframe].",
+      "bestFor": ["impressions", "leads", "replies"]
+    },
+    {
+      "name": "Diagnostic Failure",
+      "pattern": "Why [common effort] keeps failing (and the [N] fixes that worked):",
+      "bestFor": ["bookmarks", "threads", "trust"]
+    },
+    {
+      "name": "Proof From The Room",
+      "pattern": "[Concrete number] builders at [place/event]. One pattern nobody mentioned:",
+      "bestFor": ["authority", "local network", "shares"]
+    },
+    {
+      "name": "Comment-Gap Angle",
+      "pattern": "Everyone talks about [A]. Look at the replies — nobody solved [B].",
+      "bestFor": ["differentiation", "quote tweets"]
+    }
+  ],
+  "contentStructure": {
+    "singleTweetMaxChars": 280,
+    "threadTweetMaxChars": 280,
+    "preferredHookLineMaxChars": 85,
+    "maxConsecutiveSentences": 2,
+    "recommendedMediaMix": {
+      "infographicCardPct": 35,
+      "promptScreenshotCardPct": 25,
+      "personalOrEventPhotoPct": 20,
+      "textOnlyPct": 20
+    },
+    "dailyCadenceTarget": {
+      "minimum": 1,
+      "growthPhase": 3,
+      "aggressive": 4
+    }
+  },
+  "engagementTriggers": [
+    "Explicit contrast (before vs after / wrong vs right)",
+    "Actionable save-worthy visual (prompt card, 3-step flowchart, stack table)",
+    "Polarizing but defensible engineering opinion",
+    "Honest failure confession + specific fix",
+    "Comment-keyword lead magnet with clear DM disclosure"
+  ],
+  "voiceAndTone": {
+    "style": "Direct, builder-first, grounded, mildly informal, zero corporate fluff",
+    "bannedPhrases": [
+      "game-changer",
+      "unlock your potential",
+      "delve into",
+      "in today's fast-paced world",
+      "leverage synergies",
+      "let's dive in",
+      "here's the thing nobody tells you"
+    ],
+    "signatureStrengths": [
+      "Real Bengaluru builder context (#CodexBLR, hackathons, meetups)",
+      "Hands-on OSS (GSoC '24) & R&D (Samsung, IITM Pravartak) credibility",
+      "Shipping full local apps with Claude Code, Codex, Antigravity"
+    ]
+  }
+}
