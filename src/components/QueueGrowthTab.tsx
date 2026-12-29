@@ -401,6 +401,16 @@ export function QueueGrowthTab({
           </div>
 
           <div className="card stack">
+            <strong className="mono small">2026 PLAYBOOK · NICHE LOCK &amp; AI SEO (GROK)</strong>
+            <div className="stack" style={{ gap: 6, fontSize: 12.5 }}>
+              <div><strong>1. Own 1 niche first:</strong> Stick to <em>AI-native coding, coding agents &amp; automation from Bengaluru</em> until established — don&apos;t dilute into random off-niche posts.</div>
+              <div><strong>2. Reply-maxing (&gt; posting alone):</strong> Use <strong>Hybrid Studio → Reply-Maxing</strong> for 5 sharp, intellectual replies/day — zero &ldquo;W post&rdquo; spam.</div>
+              <div><strong>3. Reply to every comment on your own posts:</strong> Replies are the #1 X distribution signal and spark threads that pull new followers.</div>
+              <div><strong>4. AI SEO for Grok &amp; LLMs:</strong> Repeat clear search terms naturally (<em>&ldquo;AI-native coding workflows&rdquo;, &ldquo;multi-agent automation&rdquo;, &ldquo;#CodexBLR&rdquo;</em>) so LLMs cite <code className="mono">@21ccabbage</code>.</div>
+            </div>
+          </div>
+
+          <div className="card stack">
             <strong className="mono small">EARLY BOOST / REPLY-TARGET LIST</strong>
             <div className="stack" style={{ gap: 8 }}>
               {replyTargets.map((rt) => (

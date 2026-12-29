@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Copy, RefreshCw, Send, Sparkles, Wand2 } from 'lucide-react';
+import { Copy, MessageCircle, RefreshCw, Send, Sparkles, Wand2 } from 'lucide-react';
 import { api } from '../api';
-import type { HookOption, VisualCardData } from '../types';
+import type { HookOption, ReplyOption, VisualCardData } from '../types';
 import { CardPreview } from './CardPreview';
 
 interface HybridStudioTabProps {
@@ -46,6 +46,7 @@ export function HybridStudioTab({
   notify,
   hasAnthropic,
 }: HybridStudioTabProps) {
+  const [mode, setMode] = useState<'post' | 'reply'>('post');
   const [sourceType, setSourceType] = useState('raw_idea');
   const [format, setFormat] = useState<'single' | 'thread' | 'lead_magnet'>('single');
   const [sourceText, setSourceText] = useState(SOURCE_PRESETS[0].text);
@@ -57,7 +58,12 @@ export function HybridStudioTab({
   const [card, setCard] = useState<VisualCardData | null>(null);
   const [cardTheme, setCardTheme] = useState<'light' | 'dark'>('light');
   const [engineBadge, setEngineBadge] = useState('');
-  const [busy, setBusy] = useState<'hooks' | 'expand' | null>(null);
+  const [busy, setBusy] = useState<'hooks' | 'expand' | 'replies' | null>(null);
+
+  // Quality Reply-Maxing state (2026 growth playbook: 0 spam, thoughtful conversation starters)
+  const [targetAuthor, setTargetAuthor] = useState('');
+  const [targetTweet, setTargetTweet] = useState('');
+  const [replies, setReplies] = useState<ReplyOption[]>([]);
 
   useEffect(() => {
     if (prefillSource) setSourceText(prefillSource);
@@ -124,6 +130,25 @@ export function HybridStudioTab({
     );
   };
 
+  const handleGenerateReplies = async () => {
+    if (!targetTweet.trim()) {
+      notify('Paste the tweet you want to reply to first.');
+      return;
+    }
+    setBusy('replies');
+    try {
+      const res = await api.generateReplies({ targetPost: targetTweet, targetAuthor });
+      setReplies(res.replies);
+      setEngineBadge(res.engine);
+      if (res.warning) notify(res.warning);
+      else notify('Generated 5 high-signal replies (zero spam)!');
+    } catch (err: any) {
+      notify(err.message);
+    } finally {
+      setBusy(null);
+    }
+  };
+
   const handleSendToQueue = async () => {
     if (!tweets.length) return;
     await onSaveDraft({
@@ -145,12 +170,103 @@ export function HybridStudioTab({
             Paste a raw thought, voice note, Reddit find, or YouTube transcript → generate 10 curiosity-loop hooks → iterate in plain English → expand into tight &le;280-char tweets + a dark/light X card that stops the scroll.
           </p>
         </div>
-        <span className={`pill ${hasAnthropic ? 'live' : 'warn'}`}>
-          <span className="pill-dot" />
-          {engineBadge || (hasAnthropic ? 'Claude Live + Context Vault' : 'Local Template Mode')}
-        </span>
+        <div className="row" style={{ gap: 8 }}>
+          <div className="row" style={{ gap: 4 }}>
+            <button
+              type="button"
+              className={`btn btn-sm ${mode === 'post' ? 'btn-primary' : ''}`}
+              onClick={() => setMode('post')}
+            >
+              <Wand2 size={13} /> Post / Thread
+            </button>
+            <button
+              type="button"
+              className={`btn btn-sm ${mode === 'reply' ? 'btn-primary' : ''}`}
+              onClick={() => setMode('reply')}
+            >
+              <MessageCircle size={13} /> Reply-Maxing (0 Spam)
+            </button>
+          </div>
+          <span className={`pill ${hasAnthropic ? 'live' : 'warn'}`}>
+            <span className="pill-dot" />
+            {engineBadge || (hasAnthropic ? 'Claude Live + Context Vault' : 'Gemini $0 / Local')}
+          </span>
+        </div>
       </div>
 
+      {mode === 'reply' ? (
+        <div className="grid-2" style={{ alignItems: 'start' }}>
+          <div className="card stack">
+            <strong className="mono small">1 · PASTE A HIGH-VIEW TWEET TO REPLY TO</strong>
+            <p className="small muted" style={{ margin: 0 }}>
+              Quality replies give small accounts massive visibility — skip &ldquo;W post&rdquo; / &ldquo;banger&rdquo;. Add a real builder lesson, nuance, or thread-starting question.
+            </p>
+            <div className="field">
+              <label htmlFor="reply-author">Author Handle (optional)</label>
+              <input
+                id="reply-author"
+                className="input mono"
+                value={targetAuthor}
+                onChange={(e) => setTargetAuthor(e.target.value)}
+                placeholder="@simonw"
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="reply-target-tweet">Target Tweet Text</label>
+              <textarea
+                id="reply-target-tweet"
+                className="textarea"
+                rows={6}
+                value={targetTweet}
+                onChange={(e) => setTargetTweet(e.target.value)}
+                placeholder="Paste the viral or niche tweet you want to reply under..."
+              />
+            </div>
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={busy === 'replies'}
+              onClick={handleGenerateReplies}
+            >
+              <MessageCircle size={14} /> {busy === 'replies' ? 'Writing 5 smart replies…' : 'Generate 5 High-Signal Replies'}
+            </button>
+          </div>
+
+          <div className="card stack">
+            <strong className="mono small">2 · PICK, TWEAK &amp; COPY REPLY</strong>
+            {replies.length === 0 ? (
+              <div className="card-subtle" style={{ padding: 24, textAlign: 'center' }}>
+                <span className="small muted">Your 5 non-spammy replies will appear here (each &le; 260 chars).</span>
+              </div>
+            ) : (
+              <div className="stack" style={{ gap: 10 }}>
+                {replies.map((r) => (
+                  <div key={r.id} className="card-subtle stack" style={{ gap: 6 }}>
+                    <div className="row-between">
+                      <span className="pill accent">{r.style}</span>
+                      <span className={`char-meter ${r.text.length > 260 ? 'over' : 'ok'}`}>{r.text.length} ch</span>
+                    </div>
+                    <div style={{ fontSize: 13.5, lineHeight: 1.5 }}>{r.text}</div>
+                    <div className="row-between">
+                      <span className="small muted">{r.whyItWorks}</span>
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        onClick={() => {
+                          navigator.clipboard.writeText(r.text);
+                          notify('Copied reply!');
+                        }}
+                      >
+                        <Copy size={12} /> Copy
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      ) : (
       <div className="grid-2" style={{ alignItems: 'start' }}>
         {/* Step 1: Source Input & Format */}
         <div className="card stack">
@@ -401,6 +517,7 @@ export function HybridStudioTab({
           )}
         </div>
       </div>
+      )}
     </div>
   );
 }

@@ -40,6 +40,18 @@
 - No corporate jargon ("synergy", "unlock", "game-changer", "delve", "in today's fast-paced world").
 - Short lines. High contrast. Zero fluff.
 
+## Niche Lock & AI SEO (Grok / LLM Discoverability)
+Stay locked on **one core niche** until established: **AI-native software engineering, coding agents, and automation workflows from Bengaluru** (avoid diluting into unrelated gaming/cooking/random finance posts).
+Repeat natural, searchable identity phrases across posts & pinned threads so Grok and other LLMs associate `@21ccabbage` with:
+- "AI-native coding workflows" / "Claude Code, Codex, Antigravity"
+- "multi-agent automation systems" / "open-source AI tools"
+- "Bengaluru AI builder community (#CodexBLR)"
+
+## Quality Reply-Maxing Rules (Zero Spam)
+- Never post `"W post"`, `"banger"`, `"GGs"`, or empty praise.
+- Reply early on high-view posts in-niche with: (1) a concrete counter-example, (2) a tiny real benchmark/code lesson, or (3) a sharp follow-up question that sparks a thread.
+- Reply back to **every** genuine comment on your own posts (replies are the #1 distribution signal).
+
 ## Calls to Action (Rotate 1 in 4 Posts)
 - **Lead Magnet DM**: "Reply `STACK` and I'll DM you the exact repo + `.md` context files (follow so X lets me DM)."
 - **Portfolio / Hire / Collab**: "Building AI agents or automation systems? My full trail + code: 21cabbagee.github.io"

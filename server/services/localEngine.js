@@ -239,6 +239,44 @@ export function remixPostLocal({ creator, config, index = 0 }) {
   };
 }
 
+export function generateRepliesLocal({ targetPost = '', targetAuthor = '' }) {
+  const topic = extractTopic(targetPost);
+  const who = targetAuthor ? `@${targetAuthor.replace(/^@/, '')}` : 'builders';
+  const replies = [
+    {
+      id: 'r1',
+      style: 'Builder Experience',
+      text: trimTweet(`Saw this exact pattern with ${topic} — most setups look clean on day 1 until context drifts. Moving rules into editable .md files fixed it for us.`, 260),
+      whyItWorks: 'Adds real first-hand proof instead of empty agreement.',
+    },
+    {
+      id: 'r2',
+      style: 'Respectful Nuance',
+      text: trimTweet(`Mostly agree, though for small teams ${topic} breaks less from bad prompts and more from zero feedback loops after shipping.`, 260),
+      whyItWorks: 'Sparks a thoughtful back-and-forth without being combative.',
+    },
+    {
+      id: 'r3',
+      style: 'Tactical Add-On',
+      text: trimTweet(`One tiny tweak that helped with ${topic}: log every failure case straight into a single JSON file before tweaking the model or prompt.`, 260),
+      whyItWorks: 'Gives other readers in the thread a save-worthy tip.',
+    },
+    {
+      id: 'r4',
+      style: 'Thread-Starting Question',
+      text: trimTweet(`Curious how you're measuring this in practice — are you checking ${topic} manually each week or automating the eval loop?`, 260),
+      whyItWorks: `Invites ${who} or fellow commenters to reply (algorithm boost).`,
+    },
+    {
+      id: 'r5',
+      style: 'Trend → Niche Bridge',
+      text: trimTweet(`This is why the shift toward AI-native local workflows feels real right now — saw the same conversation with 70+ builders at #CodexBLR.`, 260),
+      whyItWorks: 'Bridges the thread directly to @21ccabbage\'s core niche + AI SEO terms.',
+    },
+  ].map((r) => ({ ...r, length: r.text.length }));
+  return { replies, engine: 'local_template' };
+}
+
 export function analyzeOwnPerformanceLocal(ownPosts = []) {
   const totalViews = ownPosts.reduce((s, p) => s + Number(p.views || 0), 0);
   const withMedia = ownPosts.filter((p) => p.hasMedia).length;

@@ -210,6 +210,14 @@ export interface HookOption {
   bestFor: string;
 }
 
+export interface ReplyOption {
+  id: string;
+  text: string;
+  style: string;
+  length: number;
+  whyItWorks: string;
+}
+
 export interface BootstrapData {
   meta: MetaInfo;
   creators: Creator[];

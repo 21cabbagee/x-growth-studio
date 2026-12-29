@@ -9,6 +9,7 @@ import type {
   OwnAnalysis,
   OwnPost,
   PipelineRun,
+  ReplyOption,
   StudioConfig,
   TechTwitterEdition,
   VisualCardData,
@@ -263,6 +264,14 @@ export const api = {
       : request<{ url: string; title: string; description: string; preview: string }>('/api/brand/import-url', {
           method: 'POST',
           body: JSON.stringify({ url }),
+        }),
+
+  generateReplies: async (payload: { targetPost: string; targetAuthor?: string; goal?: string }) =>
+    (await detectMode())
+      ? staticApi.generateReplies(payload)
+      : request<{ replies: ReplyOption[]; engine: string; warning?: string }>('/api/studio/replies', {
+          method: 'POST',
+          body: JSON.stringify(payload),
         }),
 
   getTechTwitter: async (refresh = false) =>

@@ -14,6 +14,7 @@ import type {
   OwnAnalysis,
   OwnPost,
   PipelineRun,
+  ReplyOption,
   StudioConfig,
   TechTwitterEdition,
   VisualCardData,
@@ -903,6 +904,38 @@ export const staticApi = {
 
   async importBrandUrl(url: string) {
     return { url, title: 'Imported URL (browser mode)', description: 'Paste your bio/highlights directly when running on GitHub Pages.', preview: url };
+  },
+
+  async generateReplies(payload: { targetPost: string; targetAuthor?: string; goal?: string }) {
+    const topic = payload.targetPost.replace(/\s+/g, ' ').trim().split(/[.!?\n]/)[0].split(' ').slice(0, 7).join(' ') || 'this';
+    const local = (): ReplyOption[] =>
+      [
+        { id: 'r1', style: 'Builder Experience', text: trimTweet(`Ran into this exact thing with ${topic} — keeping rules in plain .md context files stopped the drift for us.`, 260), whyItWorks: 'Adds real builder proof.', length: 0 },
+        { id: 'r2', style: 'Respectful Nuance', text: trimTweet(`Mostly agree, though ${topic} tends to fail more from missing feedback loops than from the tool itself.`, 260), whyItWorks: 'Invites genuine debate.', length: 0 },
+        { id: 'r3', style: 'Tactical Add-On', text: trimTweet(`Tiny fix that helped us here: log failure cases into 1 JSON file before rewriting the whole workflow.`, 260), whyItWorks: 'Save-worthy tactical note.', length: 0 },
+        { id: 'r4', style: 'Thread Question', text: trimTweet(`Curious how you evaluate ${topic} once it's live — manual checks or an automated eval loop?`, 260), whyItWorks: 'Sparks replies & thread reach.', length: 0 },
+        { id: 'r5', style: 'Trend → Niche Bridge', text: trimTweet(`Seeing the exact same shift toward AI-native local workflows across builders in Bengaluru (#CodexBLR).`, 260), whyItWorks: 'Reinforces niche + AI SEO terms.', length: 0 },
+      ].map((r) => ({ ...r, length: r.text.length }));
+
+    if (getBrowserGeminiKey()) {
+      try {
+        const ctx = loadContext();
+        const bundle = ctx.map((f) => `--- ${f.id} ---\n${f.content}`).join('\n');
+        const out = await callBrowserGemini<{ replies: ReplyOption[] }>(
+          `Write high-signal non-spam X replies for @21ccabbage. Ban "W post", "banger", "GGs". Every reply <=260 chars.\n${bundle}\nRespond ONLY with valid JSON.`,
+          `Target author: ${payload.targetAuthor || 'builder'}\nTarget tweet:\n"""${payload.targetPost}"""\nGoal: ${payload.goal || 'spark_conversation'}\nReturn JSON: { "replies": [ { "id": "r1", "text": "...", "style": "...", "length": 120, "whyItWorks": "..." } ] } with 5 distinct replies.`
+        );
+        if (out.replies?.length) {
+          return {
+            replies: out.replies.map((r, i) => ({ ...r, id: r.id || `r${i + 1}`, length: String(r.text).length })),
+            engine: `gemini:${GEMINI_MODEL_DEFAULT} (browser)`,
+          };
+        }
+      } catch (e: any) {
+        return { replies: local(), engine: 'local_template', warning: `Gemini error (${e.message})` };
+      }
+    }
+    return { replies: local(), engine: 'local_template (add free Gemini key in API Setup)' };
   },
 
   async getTechTwitter(): Promise<TechTwitterEdition> {

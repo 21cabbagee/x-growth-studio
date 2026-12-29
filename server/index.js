@@ -19,6 +19,7 @@ import {
   generateHooksWithGemini,
   expandPostWithGemini,
   analyzeOwnPerformanceWithGemini,
+  generateRepliesWithGemini,
   testGeminiConnection,
 } from './services/gemini.js';
 import {
@@ -32,6 +33,7 @@ import {
   generateHooksLocal,
   expandPostLocal,
   remixPostLocal,
+  generateRepliesLocal,
   analyzeOwnPerformanceLocal,
 } from './services/localEngine.js';
 import { fetchTechTwitterEdition } from './services/techtwitter.js';
@@ -432,6 +434,24 @@ app.post('/api/studio/expand', async (req, res) => {
     }
   }
   res.json(expandPostLocal({ hook, sourceText, format, keyword }));
+});
+
+app.post('/api/studio/replies', async (req, res) => {
+  const { targetPost = '', targetAuthor = '', goal = 'spark_conversation' } = req.body || {};
+  if (!targetPost.trim()) {
+    return res.status(400).json({ error: 'Paste the tweet you want to reply to first.' });
+  }
+  const contextBundle = getAllContextBundle();
+  if (process.env.GEMINI_API_KEY?.trim()) {
+    try {
+      const result = await generateRepliesWithGemini({ targetPost, targetAuthor, goal, contextBundle });
+      return res.json(result);
+    } catch (err) {
+      const fallback = generateRepliesLocal({ targetPost, targetAuthor });
+      return res.json({ ...fallback, warning: `Gemini call failed (${err.message}); used local templates.` });
+    }
+  }
+  res.json(generateRepliesLocal({ targetPost, targetAuthor }));
 });
 
 // 8. Context Vault (real ./context/*.md & *.json files on disk!)

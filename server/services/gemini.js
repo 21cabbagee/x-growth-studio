@@ -165,6 +165,44 @@ export async function analyzeOwnPerformanceWithGemini({ ownPosts, contextBundle 
   return { ...data, engine: `gemini:${model}`, analyzedAt: new Date().toISOString() };
 }
 
+export async function generateRepliesWithGemini({ targetPost, targetAuthor = '', goal = 'spark_conversation', contextBundle }) {
+  const system = `You write high-signal, non-spammy X replies for @21ccabbage.
+--- BRAND DNA ---
+${contextBundle['brand-dna.md']}
+--- WRITING PRINCIPLES ---
+${contextBundle['writing-principles.md']}
+HARD BANS: Never write "W post", "banger", "GGs", "100%", "so true", or generic sycophantic praise.
+Every reply must add genuine engineering insight, a sharp counter-angle, or a real question that invites the OP or other readers to reply back.
+Keep every reply <= 260 characters. Respond ONLY with valid JSON.`;
+
+  const user = `Target author: ${targetAuthor || 'peer/larger builder'}
+Target tweet:
+"""
+${targetPost}
+"""
+Goal: ${goal}
+
+Write 5 distinct thoughtful replies using these styles:
+1. Concrete experience / builder insight
+2. Respectful contrarian nuance
+3. Specific tactical add-on
+4. Smart thread-starting question
+5. Trend-to-niche bridge (subtle tie to AI-native workflows/agents)
+
+Return JSON: { "replies": [ { "id": "r1", "text": "...", "style": "...", "length": 120, "whyItWorks": "..." } ] }`;
+
+  const { data, model } = await callGeminiJson({ system, user });
+  if (!data?.replies?.length) throw new Error('Gemini returned invalid replies JSON');
+  return {
+    replies: data.replies.map((r, i) => ({
+      ...r,
+      id: r.id || `r${i + 1}`,
+      length: String(r.text || '').length,
+    })),
+    engine: `gemini:${model}`,
+  };
+}
+
 export async function analyzeVisualWithGemini({ imageUrl, tweetText }) {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
